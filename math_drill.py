@@ -42,6 +42,7 @@ def clear_screen() -> None:
     """Clear terminal for better readability."""
     os.system("cls" if os.name == "nt" else "clear")
 
+
 def print_banner(text: str, border: str = "=", color: int = 95) -> None:
     """Print stylish colored banner with centered text and borders."""
     border_line = border * 40
@@ -55,6 +56,7 @@ def print_banner(text: str, border: str = "=", color: int = 95) -> None:
     color = math_headers_colors.get(text, color)
     print(f"\n\033[{color}m{border_line}\n{text.center(40)}\n{border_line}\033[0m")
 
+
 def print_header(text: str, border: str = "-", color: int = 97) -> None:
     """Print colored header."""
     num_letters = len(text)
@@ -62,10 +64,12 @@ def print_header(text: str, border: str = "-", color: int = 97) -> None:
     right_border = border * ((38 - num_letters + 1) // 2)
     print(f"\n\033[{color}m{left_border} {text} {right_border}\033[0m")
 
+
 def print_menu() -> None:
     """Print the math drill menu."""
     for key, operation in MENU.items():
         print(f"{key}. {operation.capitalize()}")
+
 
 def get_total_time(times: list[int]) -> None:
     """Print total time in seconds or minutes + seconds."""
@@ -77,6 +81,7 @@ def get_total_time(times: list[int]) -> None:
         print(f"Total time: {minutes}m {seconds}s")
     else:
         print(f"Total time: {total_time}s")
+
 
 def print_result(results: Results) -> None:
     """Print final results with score feedback."""
@@ -137,6 +142,7 @@ def get_num_tasks() -> int:
         except ValueError:
             print("⚠️ Invalid input. Enter a number > 0.")
 
+
 def get_range() -> int:
     """Prompt user to choose the number range."""
     while True:
@@ -147,6 +153,7 @@ def get_range() -> int:
             print("⚠️ Invalid input. Enter a number > 0.")
         except ValueError:
             print("⚠️ Invalid input. Enter a number > 0.")
+
 
 def get_number_type(math_sign: str) -> bool:
     """Return True for decimals, False for integers."""
@@ -182,6 +189,7 @@ def get_random_pair(num_range: int, math_sign: str, use_float: bool = False) -> 
 
     return a, b
 
+
 def calculate(a: int | float, b: int | float, math_sign: str, use_float: bool) -> int | float:
     """Calculate and return the result of two numbers based on the math sign."""
     if math_sign == "+":
@@ -196,6 +204,7 @@ def calculate(a: int | float, b: int | float, math_sign: str, use_float: bool) -
         raise ValueError(f"Unknown math sign: {math_sign}")
 
     return round(result, 1) if use_float or math_sign == "÷" else result
+
 
 def get_result(num_range: int, num_tasks: int, math_sign: str, use_float: bool = False) -> Results:
     """Run tasks for the chosen operation and return results."""

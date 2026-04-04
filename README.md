@@ -117,5 +117,5 @@ python -m pytest
 ---
 
 ## Author
-Pavel Kandrichin (michael-caenrich)  
-GitHub: https://github.com/michael-caenrich
+**Pavel Kandrichin**  
+GitHub: [michael-caenrich](https://github.com/michael-caenrich)
